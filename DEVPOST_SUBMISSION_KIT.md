@@ -3,8 +3,12 @@
 > **App Name**: ReguRadar Compliance Intel (`ReguRadar`)
 > **App ID**: `ari:cloud:ecosystem::app/8c4d404a-f34c-4b5a-8e31-314e5a3fa868`
 > **Developer Space**: `Fuurinkazan Labs` (`Fuurinkazan Co., Ltd.` / 風林火山株式会社)
+> **Public GitHub Repo**: `https://github.com/yuminagaoten925-arch/codegeist-reguradar`
 > **Live Test Site (Production)**: `https://yuminagaoten925.atlassian.net/jira/apps/8c4d404a-f34c-4b5a-8e31-314e5a3fa868/6798dcc9-b33f-47bb-8632-5938c45b15f4`
-> **Distribution Console (Enable Judge Share Link)**: `https://developer.atlassian.com/console/myapps/8c4d404a-f34c-4b5a-8e31-314e5a3fa868/manage/distribution`
+> **Distribution Console**: `https://developer.atlassian.com/console/myapps/8c4d404a-f34c-4b5a-8e31-314e5a3fa868/manage/distribution`
+> **Judge 1-Click Forge Installation Sharing Link (LIVE)**:
+> `https://developer.atlassian.com/console/install/8c4d404a-f34c-4b5a-8e31-314e5a3fa868?signature=AYABeABOLk3HDAuKwwbMtwqVMQkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2Mfyx1IA25ORSevkDjMJLQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHYmdpPJ8nvcB80csgIBEIA7oXkVh0HwnoOQUwzseeToTnvF8EQ074IOSBbtK4WtD1kqQu9TAlScUxybk8zEEvhaQHgFVwihiisqXqMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG6zc9g6WhVD8puLjgHP5WqAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMh7rL2YvOs09lAfpdAgEQgDvBix8PSDQnjbFwCQX2414oxDXwpynkLaZRWiXdq3tjDf2NVfBnmD3QcqvsPPQfhU4j2o2sJ98imwYv8QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQTPTp7dVkmcUl9lJQqFR6EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxeGZJgsn%2BjB%2FmvwKYCARCAO%2FwFdWwwyvwPo9xfGq8ElH4c4u7J4EogceV8vojH9bMAFwX9GsC0RPIPi%2FMLD5YKx4DlqqpQZ1GFVaxCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAA2rpVy%2FKxYHSHMOuVbMYVv%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIXTbOUBH6A6lFORDIis%2FQfhJBH1nn1HoHf1Tf4Ny%2B8iOh1UCs67IRpcbtMJsy%2FvrWRsfKFGmSSoRI4%2F%2FINsPlXdX8%3D&product=jira`
+> **Live E2E Verification (`2026-12-12`)**: Scanned `Medtronic (MDT)` in production Jira → `MEDIUM · 30/100` (`openFDA Recalls: 5` [Class II `Z-0363-2027`, `Z-0361-2027`, `Z-0285-2027`] | `FDA 510(k): 5` | `ClinicalTrials.gov: 2,600` [`NCT05077774`, `NCT07227805`, `NCT07989579`] | `SEC EDGAR: 8` [`Form 4`, `Form 10-Q`]).
 > **Submission Deadline**: **2026-12-23 05:00 JST** (Dec 22, 2026 3:00 PM EST)
 
 ---
