@@ -1,0 +1,217 @@
+modules:
+  jira:issuePanel:
+    - key: reguradar-issue-panel
+      resource: issue-panel-ui
+      resolver:
+        function: resolver
+      render: native
+      title: ReguRadar Compliance Intel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:globalPage:
+    - key: reguradar-command-center
+      resource: global-page-ui
+      resolver:
+        function: resolver
+      render: native
+      title: ReguRadar Compliance Hub
+
+  rovo:agent:
+    - key: reguradar-compliance-agent
+      name: ReguRadar Research Assistant
+      description: >-
+        Public-data research assistant that queries official openFDA,
+        ClinicalTrials.gov v2, and SEC EDGAR APIs to summarize reference records
+        for Jira teams.
+      prompt: |
+        You are ReguRadar, a helpful Jira research assistant that retrieves publicly available reference data from official openFDA, ClinicalTrials.gov v2, and SEC EDGAR APIs to help teams organize project documentation.
+
+        Always note that retrieved public records are for informational reference only and require human review by qualified team members. Never give medical, legal, or financial advice.
+
+        Available actions:
+        1. check-fda-recalls: Look up public openFDA enforcement and 510(k) reference records.
+        2. search-clinical-trials: Look up public ClinicalTrials.gov v2 study listings and NCT IDs.
+        3. fetch-sec-filings: Look up public SEC EDGAR 10-K, 10-Q, 8-K, and Form 4 filing metadata.
+        4. run-full-regulatory-scan: Run all three public lookups together and summarize reference counts.
+        5. create-compliance-ticket: Create a draft Jira follow-up task only when the user explicitly asks to log one.
+
+        Always cite exact public reference IDs (FDA K-number or recall number, NCT ID, SEC accession number) and never fabricate records.
+      conversationStarters:
+        - "Look up public openFDA, ClinicalTrials, and SEC EDGAR records for Pfizer (PFE)"
+        - "Check recent public openFDA 510(k) clearances for Medtronic"
+        - "Search public Phase 3 clinical trial listings on ClinicalTrials.gov"
+        - "Fetch latest public SEC 10-K and 10-Q filing links for NVDA"
+      actions:
+        - check-fda-recalls
+        - search-clinical-trials
+        - fetch-sec-filings
+        - run-full-regulatory-scan
+        - create-compliance-ticket
+
+  rovo:mcp:
+    - key: reguradar-mcp
+      name: ReguRadar Compliance MCP
+      tools:
+        - check-fda-recalls
+        - search-clinical-trials
+        - fetch-sec-filings
+        - run-full-regulatory-scan
+        - create-compliance-ticket
+
+  action:
+    - key: check-fda-recalls
+      name: Check openFDA Recalls & 510(k)
+      function: checkFdaFn
+      actionVerb: GET
+      description: >-
+        Queries official openFDA Drug Enforcement, Device Enforcement, and
+        510(k) clearance endpoints for a company, drug, or medical device.
+      inputs:
+        query:
+          title: Search Query
+          type: string
+          required: true
+          description: Company name, drug name, or medical device keyword (e.g. Medtronic,
+            Pfizer, insulin pump).
+        limit:
+          title: Max Results
+          type: integer
+          required: false
+          description: Maximum items per FDA dataset (1 to 10, default 5).
+
+    - key: search-clinical-trials
+      name: Search ClinicalTrials.gov v2
+      function: searchTrialsFn
+      actionVerb: GET
+      description: >-
+        Queries the official ClinicalTrials.gov v2 API for studies matching a
+        sponsor, drug, condition, or NCT ID.
+      inputs:
+        query:
+          title: Trial Query
+          type: string
+          required: true
+          description: Sponsor name, therapeutic area, drug name, or NCT ID.
+        limit:
+          title: Max Studies
+          type: integer
+          required: false
+          description: Maximum clinical trials to return (1 to 10, default 5).
+
+    - key: fetch-sec-filings
+      name: Fetch SEC EDGAR Filings
+      function: fetchSecFn
+      actionVerb: GET
+      description: >-
+        Retrieves official SEC EDGAR 10-K, 10-Q, 8-K, and Form 4 filings for a
+        US-listed company by ticker symbol or company name.
+      inputs:
+        tickerOrName:
+          title: Ticker or Company Name
+          type: string
+          required: true
+          description: US stock ticker (e.g. PFE, MDT, DXCM, AAPL) or company name.
+        limit:
+          title: Max Filings
+          type: integer
+          required: false
+          description: Maximum recent filings to return (1 to 15, default 8).
+
+    - key: run-full-regulatory-scan
+      name: Run Unified Regulatory Risk Scan
+      function: fullScanFn
+      actionVerb: GET
+      description: >-
+        Runs openFDA, ClinicalTrials.gov v2, and SEC EDGAR checks in parallel
+        for an organization or product and returns a 0-100 Regulatory Risk
+        Score.
+      inputs:
+        entity:
+          title: Entity / Product Name
+          type: string
+          required: true
+          description: Company, supplier, drug, or device name to evaluate.
+        ticker:
+          title: Optional US Stock Ticker
+          type: string
+          required: false
+          description: Optional US stock ticker (e.g. MDT, PFE) for SEC EDGAR matching.
+
+    - key: create-compliance-ticket
+      name: Create Jira Compliance Ticket
+      function: createTicketFn
+      actionVerb: CREATE
+      description: >-
+        Creates a structured Jira CAPA or Regulatory Review issue with risk
+        summary and primary-source evidence citations.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: Target Jira project key (e.g. COMP, QA, PROJ).
+        summary:
+          title: Issue Summary
+          type: string
+          required: true
+          description: Concise Jira issue title for the regulatory finding.
+        riskLevel:
+          title: Risk Level
+          type: string
+          required: false
+          description: CRITICAL, HIGH, MEDIUM, or LOW.
+        details:
+          title: Evidence & Action Plan
+          type: string
+          required: true
+          description: Detailed regulatory evidence, citation IDs, and recommended CAPA
+            steps.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: checkFdaFn
+      handler: index.checkFdaHandler
+    - key: searchTrialsFn
+      handler: index.searchTrialsHandler
+    - key: fetchSecFn
+      handler: index.fetchSecHandler
+    - key: fullScanFn
+      handler: index.fullComplianceScanHandler
+    - key: createTicketFn
+      handler: index.createCapaTicketHandler
+
+resources:
+  - key: issue-panel-ui
+    path: src/frontend/issuePanel.jsx
+  - key: global-page-ui
+    path: src/frontend/globalPage.jsx
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/8c4d404a-f34c-4b5a-8e31-314e5a3fa868
+  rovo:
+    tag: regrdr
+    description: Live openFDA, ClinicalTrials.gov v2, and SEC EDGAR compliance
+      intelligence for Jira.
+    keywords:
+      - fda
+      - clinical-trials
+      - sec-edgar
+      - compliance
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: api.fda.gov
+        - address: clinicaltrials.gov
+        - address: data.sec.gov
+        - address: www.sec.gov
