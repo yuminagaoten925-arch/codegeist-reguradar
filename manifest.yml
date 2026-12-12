@@ -193,6 +193,8 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/8c4d404a-f34c-4b5a-8e31-314e5a3fa868
+  licensing:
+    enabled: true
   rovo:
     tag: regrdr
     description: Live openFDA, ClinicalTrials.gov v2, and SEC EDGAR compliance
